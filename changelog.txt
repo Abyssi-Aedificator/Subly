@@ -1,5 +1,10 @@
 Changelog
 
+Version 1.4.1 -- 2026-11-29
+
+- Show yellow outlines for suspended streaming subscriptions and red outlines for paused and cancelled ones.
+
+
 Version 1.4.0 -- 2026-11-29
 
 - Show or hide the Overview streaming bar from Appearance settings.

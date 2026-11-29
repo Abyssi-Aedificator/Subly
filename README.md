@@ -22,7 +22,7 @@ Open [Subly on localhost](http://127.0.0.1:8080/index.html). Continue using the 
 
 ## Streaming dashboard
 
-The Streaming bar sits below the Overview spending summary by default. In **Settings → Appearance**, use **Show streaming bar on Overview** to show or hide it on this device. It shows square tiles for Netflix, Prime Video, Crave, Disney+, Apple TV, Paramount+, and Crunchyroll. Matching subscriptions appear automatically. Assign the Streaming category to include other services. A green outline means active, including suspended subscriptions until their pause date. A red outline means inactive or untracked. Select a tile to edit its subscription or add a missing one.
+The Streaming bar sits below the Overview spending summary by default. In **Settings → Appearance**, use **Show streaming bar on Overview** to show or hide it on this device. It shows square tiles for Netflix, Prime Video, Crave, Disney+, Apple TV, Paramount+, and Crunchyroll. Matching subscriptions appear automatically. Assign the Streaming category to include other services. Green means active, yellow means suspended, and red means paused, cancelled, or untracked. Suspended tiles turn red on their scheduled pause date. Select a tile to edit its subscription or add a missing one.
 
 ## Settings
 

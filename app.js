@@ -434,9 +434,8 @@ function renderStreaming(entries) {
   grid.replaceChildren();
   function addTile(service, brand) {
     const name = service?.service ?? brand.name;
-    const active = service?.state === "Active" || service?.state === "Suspended";
-    const status = active ? "Active" : "Inactive";
-    const tile = el("button", "stream-tile " + (active ? "is-active" : "is-inactive"));
+    const status = service?.state ?? "Inactive";
+    const tile = el("button", "stream-tile is-" + status.toLowerCase());
     tile.type = "button";
     tile.setAttribute("aria-label", (service ? "Edit " : "Add ") + name + ", " + status);
     tile.title = service ? [name, service.state, money.format(service.cents / 100), service.cycle].join(" · ") : "Add " + name;

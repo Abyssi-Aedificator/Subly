@@ -577,6 +577,7 @@ main { margin-bottom: 20px; }
   box-shadow: 0 0 9px color-mix(in srgb, var(--contour) 50%, transparent);
 }
 .stream-tile.is-active { --contour: #279958; }
+.stream-tile.is-suspended { --contour: #d6a500; }
 .stream-tile:hover { border-color: var(--contour); box-shadow: 0 0 14px var(--contour); }
 .stream-tile:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .stream-logo { width: 45%; aspect-ratio: 1; border-radius: 18%; }
