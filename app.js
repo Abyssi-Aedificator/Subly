@@ -9,6 +9,15 @@ const editor = byId("editor");
 let editing = null;
 let services = [];
 let storageReady = true;
+const streamingCatalog = [
+  {name: "Netflix", icon: "netflix"},
+  {name: "Prime Video", icon: "prime", aliases: ["amazonprimevideo", "amazonprime"]},
+  {name: "Crave", icon: "crave"},
+  {name: "Disney+", icon: "disney"},
+  {name: "Apple TV", icon: "apple", aliases: ["appletvplus"]},
+  {name: "Paramount+", icon: "paramount"},
+  {name: "Crunchyroll", icon: "crunchyroll"}
+];
 const categoriesKey = "subly.categories";
 
 function savedCategories() {
@@ -343,6 +352,30 @@ read();
 render();
 
 
+const streamingBarKey = "subly.showStreamingBar";
+const streamingBarToggle = byId("show-streaming-bar");
+const streamingBar = byId("overview-streaming");
+function applyStreamingPreference(visible) {
+  streamingBarToggle.checked = visible;
+  streamingBar.hidden = !visible;
+}
+try {
+  applyStreamingPreference(localStorage.getItem(streamingBarKey) !== "false");
+} catch {
+  // The bar is visible by default when storage is unavailable.
+}
+streamingBarToggle.addEventListener("change", () => {
+  applyStreamingPreference(streamingBarToggle.checked);
+  try {
+    localStorage.setItem(streamingBarKey, String(streamingBarToggle.checked));
+  } catch {
+    // Keep the selection for this visit.
+  }
+});
+window.addEventListener("storage", event => {
+  if (event.key === streamingBarKey || event.key === null) applyStreamingPreference(event.newValue !== "false");
+});
+
 const themeKey = "subly.theme";
 const themeSwitch = byId("theme-switch");
 const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
@@ -392,42 +425,54 @@ function serviceAvatar(s) {
   return avatar;
 }
 
+function streamingName(name) {
+  return name.toLowerCase().replaceAll("+", "plus").replace(/[^a-z0-9]/g, "");
+}
+
 function renderStreaming(entries) {
-  const streaming = entries.filter(s => typeof s.category === "string" &&
-    s.category.trim().toLowerCase() === "streaming").sort((a,b) => a.service.localeCompare(b.service));
-  const groups = {active: [], inactive: []};
-  for (const service of streaming) {
-    const active = service.state === "Active" || service.state === "Suspended";
-    groups[active ? "active" : "inactive"].push(service);
-  }
-  const day = today();
-  const formatDate = date => date.toLocaleDateString(undefined, {month:"short",day:"numeric",year:"numeric"});
-  for (const [group, members] of Object.entries(groups)) {
-    byId("streaming-" + group + "-count").textContent = members.length;
-    const list = byId("streaming-" + group);
-    list.replaceChildren();
-    for (const service of members) {
-      const row = el("button", "stream-ticket");
-      row.type = "button";
-      row.setAttribute("aria-label", "Edit " + service.service);
-      row.onclick = () => openEditor(service);
-      const details = el("span", "stream-details");
-      let timing = service.state;
-      if (service.state === "Active") timing = renewalCountdown(nextRenewal(service, day), day);
-      if (service.state === "Suspended") timing = "Pauses " + formatDate(new Date(service.pauseOn + "T00:00:00"));
-      details.append(el("b", "", service.service), el("small", "", timing));
-      const price = el("span", "price");
-      price.append(el("b", "", money.format(service.cents / 100)), el("small", "", service.cycle));
-      row.append(serviceAvatar(service), details, price);
-      list.append(row);
+  const grid = byId("streaming-grid");
+  grid.replaceChildren();
+  function addTile(service, brand) {
+    const name = service?.service ?? brand.name;
+    const active = service?.state === "Active" || service?.state === "Suspended";
+    const status = active ? "Active" : "Inactive";
+    const tile = el("button", "stream-tile " + (active ? "is-active" : "is-inactive"));
+    tile.type = "button";
+    tile.setAttribute("aria-label", (service ? "Edit " : "Add ") + name + ", " + status);
+    tile.title = service ? [name, service.state, money.format(service.cents / 100), service.cycle].join(" · ") : "Add " + name;
+    tile.onclick = () => {
+      openEditor(service);
+      if (!service) form.elements.service.value = name;
+    };
+    if (brand) {
+      const icon = el("img", "stream-logo");
+      icon.alt = "";
+      icon.src = "streaming-icons.svg#" + brand.icon;
+      tile.append(icon);
+    } else {
+      tile.append(serviceAvatar(service));
     }
-    if (!members.length) list.append(el("p", "empty", !streaming.length && group === "active"
-      ? "Assign the Streaming category to a subscription to see it here." : "No " + group + " streaming services."));
+    tile.append(el("span", "stream-name", name), el("small", "stream-status", status));
+    grid.append(tile);
+  }
+
+  const remaining = new Set(entries);
+  for (const brand of streamingCatalog) {
+    const names = [streamingName(brand.name), ...(brand.aliases ?? [])];
+    const matches = entries.filter(service => names.includes(streamingName(service.service)));
+    if (!matches.length) addTile(null, brand);
+    for (const service of matches) {
+      addTile(service, brand);
+      remaining.delete(service);
+    }
+  }
+  for (const service of [...remaining].sort((a,b) => a.service.localeCompare(b.service))) {
+    if (service.category?.trim().toLowerCase() === "streaming") addTile(service);
   }
 }
 
 function showPage() {
-  const pages = ["overview", "streaming", "settings"];
+  const pages = ["overview", "settings"];
   const requested = location.hash.slice(1);
   const selected = pages.includes(requested) ? requested : "overview";
   for (const page of pages) {

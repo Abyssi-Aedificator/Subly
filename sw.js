@@ -2,8 +2,8 @@
 
 const cachePrefix = "subly-shell:" + self.registration.scope + ":";
 // Advance this revision when any app shell asset changes, including icon-only updates.
-const cacheName = cachePrefix + "v57";
-const shell = ["index.html", "style.css", "app.js", "dropbox.js", "changelog.txt", "manifest.webmanifest",
+const cacheName = cachePrefix + "v63";
+const shell = ["index.html", "style.css", "streaming-icons.svg", "app.js", "dropbox.js", "changelog.txt", "manifest.webmanifest",
   "icon-clear-192.png", "icon-clear-512.png", "icon-clear-180.png", "Roboto.ttf"];
 const shellUrls = shell.map(path => new URL(path, self.registration.scope).href);
 
@@ -24,6 +24,7 @@ self.addEventListener("fetch", event => {
   const request = event.request;
   if (request.method !== "GET") return;
   const url = new URL(request.url);
+  url.hash = "";
   const index = shellUrls[0];
   const appPage = url.origin + url.pathname === index || url.origin + url.pathname === self.registration.scope;
   if (request.mode === "navigate" && appPage) {
@@ -33,7 +34,7 @@ self.addEventListener("fetch", event => {
     ));
   } else if (shellUrls.includes(url.href)) {
     event.respondWith(caches.open(cacheName).then(cache =>
-      cache.match(request).then(response => response || fetch(request))
+      cache.match(url.href).then(response => response || fetch(request))
     ));
   }
 });

@@ -1,5 +1,12 @@
 Changelog
 
+Version 1.4.0 -- 2026-11-29
+
+- Show or hide the Overview streaming bar from Appearance settings.
+- Move streaming services from their separate tab to the bar below the Overview spending summary.
+- See seven streaming services in a full-width square icon grid with green and red status outlines, and select an untracked service to add it.
+
+
 Version 1.3.0 -- 2026-11-27
 
 - Apply a curved-line background to the Overview summary.
