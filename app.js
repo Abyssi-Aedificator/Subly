@@ -212,6 +212,7 @@ function render() {
       const date = renewalDates.get(s);
       const formattedDate = date.toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"});
       when = renewalCountdown(date,day) + " · " + formattedDate;
+      if (calendarDay(date) === calendarDay(day)) row.classList.add("renews-today");
     }
     if (s.state === "Paused" || s.state === "Cancelled") {
       const renewalDate = new Date((s.state === "Paused" ? s.pauseOn ?? s.date : s.date) + "T00:00:00");

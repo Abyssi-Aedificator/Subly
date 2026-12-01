@@ -1,6 +1,10 @@
 Subly - Changelog
 ====================
 
+Version 1.5.0 -- 2026-12-01
+-------------------
+- Highlight subscriptions that renew today in the subscription list.
+
 Version 1.4.1 -- 2026-11-29
 -------------------
 - Show yellow outlines for suspended streaming subscriptions and red outlines for paused and cancelled ones.

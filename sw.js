@@ -2,7 +2,7 @@
 
 const cachePrefix = "subly-shell:" + self.registration.scope + ":";
 // Advance this revision when any app shell asset changes, including icon-only updates.
-const cacheName = cachePrefix + "v67";
+const cacheName = cachePrefix + "v70";
 const shell = ["index.html", "style.css", "streaming-icons.svg", "app.js", "dropbox.js", "changelog.txt", "manifest.webmanifest",
   "icon-clear-192.png", "icon-clear-512.png", "icon-clear-180.png", "Roboto.ttf"];
 const shellUrls = shell.map(path => new URL(path, self.registration.scope).href);

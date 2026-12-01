@@ -540,6 +540,14 @@ main { margin-bottom: 20px; }
 
 .subscription-category { color: var(--accent); }
 
+.row.renews-today {
+  background: var(--mark);
+  box-shadow: inset 3px 0 var(--accent);
+  margin-inline: -12px;
+  padding-inline: 12px;
+}
+.row.renews-today + .row { border-top-color: transparent; }
+
 .summary {
   position: relative;
   isolation: isolate;
