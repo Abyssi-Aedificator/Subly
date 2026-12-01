@@ -1,48 +1,43 @@
-Changelog
+Subly - Changelog
+====================
 
 Version 1.4.1 -- 2026-11-29
-
+-------------------
 - Show yellow outlines for suspended streaming subscriptions and red outlines for paused and cancelled ones.
 
-
 Version 1.4.0 -- 2026-11-29
-
+-------------------
 - Show or hide the Overview streaming bar from Appearance settings.
 - Move streaming services from their separate tab to the bar below the Overview spending summary.
 - See seven streaming services in a full-width square icon grid with green and red status outlines, and select an untracked service to add it.
 
-
 Version 1.3.0 -- 2026-11-27
-
+-------------------
 - Apply a curved-line background to the Overview summary.
 - View active and inactive streaming subscriptions on the Streaming dashboard with service artwork, pricing, and status details.
 - Create and manage custom categories in a dialog from Settings and optionally assign them to subscriptions. Assigned categories use the current accent colour and are included in CSV exports.
 
-
 Version 1.2.1 -- 2026-11-27
-
+-------------------
 - Confirm Dropbox backup replacements and restores in an in-app dialog.
 - Export the full subscription list to CSV from Settings, with a download status below the button.
 
-
 Version 1.2.0 -- 2026-11-25
-
+-------------------
 - Schedule a subscription to switch from Suspended to Paused on its next renewal date. Suspended and active subscriptions share the same date order.
 - Allow a custom icon URL to override a subscription favicon.
 - Redesigned the app icon with a transparent background.
 
-
 Version 1.1.0 -- 2026-11-24
-
+-------------------
 - Show a service favicon when an optional website is saved and its icon is available.
 - Automatically back up local subscription changes to Dropbox, with revision checks to protect newer backups.
 - Show Dropbox connection, pending local changes, and transfer progress in Overview.
 - Select a colour square in Appearance to apply a device-local palette across Subly.
 - Keep Overview and Settings visible in a horizontal top menu, with a bottom accent and a left edge for Overview or right edge for Settings.
 
-
 Version 1.0.0 -- 2026-11-23
-
+-------------------
 - Refresh the installed app icon using new icon URLs so older cached artwork can be replaced.
 - Keep service search and the status filter side by side.
 - Show the app update date beside a stamp-style version badge.
