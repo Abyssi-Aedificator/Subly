@@ -18,7 +18,7 @@ Open [Subly on localhost](http://127.0.0.1:8080/index.html). Continue using the 
 - **Overview** shows estimated monthly and yearly spending, the active subscription count, and the next three renewals.
 - Active services appear in renewal order and show how many days are left. Paused services come next, followed by cancelled services. Their elapsed time is counted from the saved **Renewal date**.
 - Add an optional service website to try its favicon. Provide an optional direct HTTPS image URL to override the favicon. If the custom image fails, Subly tries the favicon and then shows the service initial.
-- Subscriptions that renew today are highlighted in the list.
+- The list highlights subscriptions that renew today and uses a softer highlight for tomorrow.
 - Search by service name, filter by status, or select **Edit** to update a subscription. Choose **Suspended** to schedule a pause on the next renewal date. Suspended services appear alongside active services in date order and count toward recurring spending until the pause takes effect. Upcoming renewals excludes charges scheduled to pause.
 
 ## Streaming dashboard

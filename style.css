@@ -540,13 +540,19 @@ main { margin-bottom: 20px; }
 
 .subscription-category { color: var(--accent); }
 
-.row.renews-today {
-  background: var(--mark);
-  box-shadow: inset 3px 0 var(--accent);
+.row:is(.renews-today, .renews-tomorrow) {
   margin-inline: -12px;
   padding-inline: 12px;
 }
-.row.renews-today + .row { border-top-color: transparent; }
+.row.renews-today {
+  background: var(--mark);
+  box-shadow: inset 3px 0 var(--accent);
+}
+.row.renews-tomorrow {
+  background: color-mix(in srgb, var(--mark) 55%, transparent);
+  box-shadow: inset 3px 0 color-mix(in srgb, var(--accent) 60%, transparent);
+}
+.row:is(.renews-today, .renews-tomorrow) + .row { border-top-color: transparent; }
 
 .summary {
   position: relative;

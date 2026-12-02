@@ -1,6 +1,10 @@
 Subly - Changelog
 ====================
 
+Version 1.5.1 -- 2026-12-02
+-------------------
+- Give subscriptions that renew tomorrow a softer highlight in the subscription list.
+
 Version 1.5.0 -- 2026-12-01
 -------------------
 - Highlight subscriptions that renew today in the subscription list.

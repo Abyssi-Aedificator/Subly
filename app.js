@@ -212,7 +212,9 @@ function render() {
       const date = renewalDates.get(s);
       const formattedDate = date.toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"});
       when = renewalCountdown(date,day) + " · " + formattedDate;
-      if (calendarDay(date) === calendarDay(day)) row.classList.add("renews-today");
+      const daysUntilRenewal = (calendarDay(date) - calendarDay(day)) / 86400000;
+      if (daysUntilRenewal === 0) row.classList.add("renews-today");
+      if (daysUntilRenewal === 1) row.classList.add("renews-tomorrow");
     }
     if (s.state === "Paused" || s.state === "Cancelled") {
       const renewalDate = new Date((s.state === "Paused" ? s.pauseOn ?? s.date : s.date) + "T00:00:00");
